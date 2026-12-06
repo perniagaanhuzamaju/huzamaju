@@ -6,6 +6,7 @@ import { calculateQuotation, type CalcResult } from "@/lib/pricing/engine";
 import { randomToken } from "@/lib/security/crypto";
 import type { Estimate } from "@/lib/ai/schema";
 import { loadPricingContext } from "./context";
+import { foldContingency } from "./fold";
 import { addDays, klToday, nextQuotationNumber } from "./number";
 
 export const DISCLAIMER = {
@@ -213,6 +214,9 @@ export function toPublicView(q: typeof quotations.$inferSelect, items: (typeof q
   const pub = ((q.calcSnapshot as { public?: { additional?: { name: string; amount: number }[]; minimumChargeAdjustment?: number; locationName?: string | null } } | null)?.public) ?? {};
   const lang = inputs.lang ?? "ms";
   const expired = q.validUntil < klToday();
+  // Contingency is folded into item rates for the customer; the total is unchanged.
+  const visible = items.filter((i) => i.status !== "excluded");
+  const { lines: shown, folded } = foldContingency(visible, q.contingency);
   return {
     number: q.number,
     token: q.publicToken,
@@ -231,9 +235,7 @@ export function toPublicView(q: typeof quotations.$inferSelect, items: (typeof q
     assumptions: ai.assumptions ?? [],
     recommendedMaterials: ai.recommended_materials ?? [],
     risks: ai.risks ?? [],
-    items: items
-      .filter((i) => i.status !== "excluded")
-      .map((i) => ({
+    items: shown.map((i) => ({
         sort: i.sort,
         description: i.description,
         unit: i.unit,
@@ -246,9 +248,9 @@ export function toPublicView(q: typeof quotations.$inferSelect, items: (typeof q
       })),
     additional: pub.additional ?? [],
     minimumChargeAdjustment: pub.minimumChargeAdjustment ?? 0,
-    subtotal: q.subtotal,
+    subtotal: Math.round((q.subtotal + folded) * 100) / 100,
     additionalTotal: q.additionalTotal,
-    contingency: q.contingency,
+    contingency: Math.round((q.contingency - folded) * 100) / 100,
     sst: q.sst,
     grandTotal: q.grandTotal,
     rangeLow: q.rangeLow,
