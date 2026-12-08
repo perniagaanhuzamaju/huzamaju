@@ -6,7 +6,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * rewritten to "/en/services". Old "/en/..." links redirect to the root. App areas (admin, portals, API) are untouched.
  * A "?ref=CODE" on any public URL is handed to /r/CODE for referral attribution.
  */
-const APP_PREFIXES = ["/api", "/admin", "/portal", "/partner", "/login", "/register", "/logout", "/r", "/q", "/_next", "/img", "/robots.txt", "/sitemap.xml"];
+const APP_PREFIXES = ["/api", "/admin", "/portal", "/partner", "/login", "/forgot-password", "/reset-password", "/register", "/logout", "/r", "/q", "/_next", "/img", "/robots.txt", "/sitemap.xml"];
 
 export function proxy(req: NextRequest) {
   const { pathname, searchParams } = req.nextUrl;

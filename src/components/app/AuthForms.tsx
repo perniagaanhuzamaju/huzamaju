@@ -41,6 +41,9 @@ export function LoginForm({ next }: { next?: string }) {
       </div>
       {error && <p role="alert" className="rounded-lg bg-bad/10 p-3 text-sm font-semibold text-bad">{error}</p>}
       <button className="btn btn-dark" disabled={busy}>{busy ? "Sedang log masuk…" : "Log masuk"}</button>
+      <p className="text-center text-sm">
+        <Link href="/forgot-password" className="font-semibold text-ink underline">Lupa kata laluan?</Link>
+      </p>
       <p className="text-center text-sm text-mute">
         Pelanggan baharu? <Link href="/register" className="font-semibold text-ink underline">Daftar akaun</Link>
         <br />
@@ -110,6 +113,89 @@ export function RegisterForm() {
       {error && <p role="alert" className="rounded-lg bg-bad/10 p-3 text-sm font-semibold text-bad">{error}</p>}
       <button className="btn btn-gold" disabled={busy}>{busy ? "Mendaftar…" : "Daftar akaun"}</button>
       <p className="text-center text-sm text-mute">Sudah ada akaun? <Link href="/login" className="font-semibold text-ink underline">Log masuk</Link></p>
+    </form>
+  );
+}
+
+export function ForgotPasswordForm() {
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    setBusy(true);
+    setError(null);
+    try {
+      await post("/api/auth/forgot", { email: fd.get("email") });
+      setDone(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Ralat");
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (done)
+    return (
+      <div className="grid gap-4">
+        <p role="status" className="rounded-lg bg-ok/10 p-3 text-sm font-semibold text-ok">
+          Jika e-mel itu berdaftar, pautan untuk menetapkan semula kata laluan telah dihantar. Semak peti masuk (dan folder Spam). Pautan sah selama 1 jam.
+        </p>
+        <p className="text-center text-sm"><Link href="/login" className="font-semibold text-ink underline">Kembali ke log masuk</Link></p>
+      </div>
+    );
+  return (
+    <form onSubmit={submit} className="grid gap-4">
+      <div>
+        <label className="label" htmlFor="f-email">E-mel akaun</label>
+        <input id="f-email" name="email" type="email" required autoComplete="email" className="field" />
+      </div>
+      {error && <p role="alert" className="rounded-lg bg-bad/10 p-3 text-sm font-semibold text-bad">{error}</p>}
+      <button className="btn btn-dark" disabled={busy}>{busy ? "Menghantar…" : "Hantar pautan"}</button>
+      <p className="text-center text-sm"><Link href="/login" className="font-semibold text-ink underline">Kembali ke log masuk</Link></p>
+    </form>
+  );
+}
+
+export function ResetPasswordForm({ token }: { token: string }) {
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    if (fd.get("password") !== fd.get("password2")) return setError("Kata laluan tidak sepadan");
+    setBusy(true);
+    setError(null);
+    try {
+      await post("/api/auth/reset", { token, password: fd.get("password") });
+      setDone(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Ralat");
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (done)
+    return (
+      <div className="grid gap-4">
+        <p role="status" className="rounded-lg bg-ok/10 p-3 text-sm font-semibold text-ok">Kata laluan telah ditukar. Sila log masuk dengan kata laluan baharu.</p>
+        <Link href="/login" className="btn btn-dark text-center">Log masuk</Link>
+      </div>
+    );
+  return (
+    <form onSubmit={submit} className="grid gap-4">
+      <div>
+        <label className="label" htmlFor="n-pw">Kata laluan baharu</label>
+        <input id="n-pw" name="password" type="password" required minLength={10} autoComplete="new-password" className="field" />
+      </div>
+      <div>
+        <label className="label" htmlFor="n-pw2">Ulang kata laluan baharu</label>
+        <input id="n-pw2" name="password2" type="password" required minLength={10} autoComplete="new-password" className="field" />
+      </div>
+      <p className="text-xs text-mute">Sekurang-kurangnya 10 aksara, termasuk huruf dan nombor.</p>
+      {error && <p role="alert" className="rounded-lg bg-bad/10 p-3 text-sm font-semibold text-bad">{error}</p>}
+      <button className="btn btn-dark" disabled={busy}>{busy ? "Menyimpan…" : "Tukar kata laluan"}</button>
     </form>
   );
 }
