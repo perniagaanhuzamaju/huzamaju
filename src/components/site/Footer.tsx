@@ -41,6 +41,7 @@ export function Footer({ lang }: { lang: Lang }) {
         {col(lang === "ms" ? "Penyelesaian" : "Solutions", [
           ["/services", d.nav.services],
           ["/solutions/pemilik-rumah", lang === "ms" ? "Pemilik rumah" : "Homeowners"],
+          ["/solutions/arkitek-reka-bentuk-dalaman", lang === "ms" ? "Arkitek & reka bentuk dalaman" : "Architecture & interior design"],
           ["/solutions/korporat", lang === "ms" ? "Korporat" : "Corporate"],
           ["/solutions/sivil-infrastruktur", lang === "ms" ? "Sivil & infrastruktur" : "Civil & infrastructure"],
           ["/solutions/bekalan-tenaga-kerja", lang === "ms" ? "Bekalan tenaga kerja" : "Manpower supply"],

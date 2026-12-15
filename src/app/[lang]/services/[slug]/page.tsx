@@ -10,6 +10,8 @@ import { ProjectCover } from "@/components/site/ProjectCover";
 import { PageHero, Section, Photo } from "@/components/site/ui";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { MANPOWER_STEPS } from "@/lib/manpower";
+import { DESIGN_STEPS } from "@/lib/design";
+import { designWaText } from "@/components/site/Design";
 import { IconCheck, IconSpark, IconWhatsApp } from "@/components/site/icons";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +22,7 @@ const PROJECT_MATCH: Record<string, string[]> = {
   facilities: ["facilities", "cleaning"],
   ict: ["ict"],
   manpower: [],
+  design: [],
 };
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/services/[slug]">): Promise<Metadata> {
@@ -44,6 +47,8 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
   const scope = (ms ? s.scopeMs : s.scopeEn) ?? [];
   const qc = s.quoteCategory ? quoteCategory(s.quoteCategory) : null;
   const manpower = s.groupKey === "manpower";
+  const design = s.groupKey === "design";
+  const enquiryOnly = manpower || design;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -70,6 +75,8 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
               <ol className="mt-4 grid gap-3 text-[15px] text-ink-2 sm:grid-cols-2">
                 {(manpower
                   ? MANPOWER_STEPS[lang].map(([x]) => x)
+                  : design
+                  ? DESIGN_STEPS[lang].map(([x]) => x)
                   : ms
                   ? ["Lawatan tapak & ukuran", "Sebut harga ikut item kerja", "Perjanjian & jadual bertulis", "Pelaksanaan & laporan progres", "Pemeriksaan bersama & serahan"]
                   : ["Site visit & measurement", "Itemised quotation", "Written agreement & schedule", "Execution & progress reports", "Joint inspection & handover"]
@@ -100,15 +107,17 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
           </div>
           <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-xl2 bg-ink p-6 text-white">
-              <h3 className="text-lg font-bold">{manpower ? (ms ? "Minta sebut harga tenaga kerja" : "Request a manpower quotation") : ms ? "Dapatkan harga" : "Get a price"}</h3>
+              <h3 className="text-lg font-bold">{manpower ? (ms ? "Minta sebut harga tenaga kerja" : "Request a manpower quotation") : design ? (ms ? "Minta sebut harga reka bentuk" : "Request a design quotation") : ms ? "Dapatkan harga" : "Get a price"}</h3>
               <p className="mt-2 text-sm text-white/70">
                 {manpower
                   ? ms ? "Nyatakan bilangan pekerja, kemahiran, lokasi dan tempoh. Kami balas dengan cadangan dan kadar." : "Tell us the headcount, skills, location and duration. We reply with a proposal and rates."
+                  : design
+                  ? ms ? "Ceritakan ruang, keluasan dan bajet anda. Kami atur taklimat dan lawatan tapak, kemudian sebut harga yuran secara bertulis." : "Tell us about the space, its size and your budget. We arrange a brief and site visit, then quote the fee in writing."
                   : ms ? "Anggaran awal segera melalui AI, atau hubungi kami terus." : "An instant AI preliminary estimate, or contact us directly."}
               </p>
               <div className="mt-5 grid gap-2">
-                {!manpower && <Link href={`${href(lang, "/quotation")}?category=${qc?.key ?? ""}`} className="btn-gold"><IconSpark /> {d.cta.instantEstimate}</Link>}
-                <a href={waLink(`${ms ? "Assalamualaikum, saya berminat dengan servis" : "Hello, I'm interested in"}: ${title}`)} target="_blank" rel="noopener" className="btn-wa"><IconWhatsApp /> {COMPANY.phoneDisplay}</a>
+                {!enquiryOnly && <Link href={`${href(lang, "/quotation")}?category=${qc?.key ?? ""}`} className="btn-gold"><IconSpark /> {d.cta.instantEstimate}</Link>}
+                <a href={waLink(design ? `${designWaText(ms)} (${title})` : `${ms ? "Assalamualaikum, saya berminat dengan servis" : "Hello, I'm interested in"}: ${title}`)} target="_blank" rel="noopener" className="btn-wa"><IconWhatsApp /> {COMPANY.phoneDisplay}</a>
               </div>
             </div>
             <EnquiryForm lang={lang} kind={manpower ? "corporate" : "general"} service={s.slug} compact />
