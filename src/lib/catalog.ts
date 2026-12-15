@@ -235,6 +235,12 @@ export const SERVICE_GROUPS: { key: string; name: L; tagline: L; image: string }
     image: STOCK.modernHouse,
   },
   {
+    key: "design",
+    name: { ms: "Arkitek & Reka Bentuk Dalaman", en: "Architecture & Interior Design" },
+    tagline: { ms: "Pelan arkitek, kelulusan PBT, visual 3D dan reka bentuk dalaman, dibina oleh pasukan yang sama.", en: "Architectural plans, council approval, 3D visuals and interior design, built by the same team." },
+    image: STOCK.blueprint2,
+  },
+  {
     key: "civil",
     name: { ms: "Kejuruteraan Awam & Infrastruktur", en: "Civil Engineering & Infrastructure" },
     tagline: { ms: "Jalan, saliran, kerja tanah dan struktur konkrit.", en: "Roads, drainage, earthworks and concrete structures." },
@@ -591,6 +597,32 @@ export const DEFAULT_SERVICES: Svc[] = [
     "Tambahan pekerja untuk kerja segera, puncak beban kerja, shutdown atau projek binaan dan sivil.", "Extra workers for urgent jobs, peak workloads, shutdowns or construction and civil projects.",
     ["Kerja segera & kecemasan", "Tempoh shutdown & puncak kerja", "Pasukan untuk projek binaan & sivil", "Tempoh harian hingga beberapa bulan"],
     ["Urgent & emergency jobs", "Shutdowns & peak periods", "Crews for construction & civil projects", "From a day to several months"]),
+
+  // F. Architecture & interior design (enquiry-based: design fees are quoted after a brief, not by the AI estimator)
+  s("lukisan-pelan-kelulusan", "design", "other", "Lukisan Pelan & Kelulusan PBT", "Building Plans & Council Approval",
+    "Lukisan pelan bangunan untuk rumah baharu, tambahan dan ubah suai, disediakan dan dihantar untuk kelulusan pihak berkuasa tempatan melalui arkitek atau pelukis pelan berdaftar.", "Building plans for new homes, extensions and renovations, prepared and submitted for local authority approval through a registered architect or building draughtsman.",
+    ["Ukur tapak & lukisan keadaan sedia ada", "Pelan lantai, pandangan & keratan", "Serahan pelan & permit ubah suai ke PBT", "Penyelarasan dengan jurutera struktur bila perlu"],
+    ["Site measurement & as-is drawings", "Floor plans, elevations & sections", "Plan & renovation permit submission to the council", "Coordination with a structural engineer when needed"]),
+  s("reka-bentuk-arkitek", "design", "other", "Reka Bentuk Arkitek Kediaman", "Residential Architectural Design",
+    "Reka bentuk rumah baharu atau tambahan rumah ikut tanah, bajet dan cara hidup keluarga anda.", "Design for a new home or house extension to suit your land, budget and family lifestyle.",
+    ["Taklimat keperluan & bajet", "Susun atur ruang & konsep fasad", "Pilihan reka bentuk sebelum dimuktamadkan", "Reka bentuk yang terus boleh dibina dan disebut harga"],
+    ["Requirements & budget brief", "Space layout & facade concept", "Design options before finalising", "A design ready to price and build"]),
+  s("visual-3d", "design", "other", "Visual 3D & Reka Bentuk Konsep", "3D Visuals & Concept Design",
+    "Lihat rupa rumah, dapur atau premis anda dalam 3D sebelum kerja bermula, supaya keputusan dibuat dengan yakin.", "See your home, kitchen or premises in 3D before work starts, so decisions are made with confidence.",
+    ["Model 3D luaran & dalaman", "Papan mood, warna & bahan", "Pindaan reka bentuk sebelum bina", "Gambar render untuk kelulusan pemilik"],
+    ["Exterior & interior 3D models", "Mood boards, colours & materials", "Design revisions before building", "Rendered images for owner approval"]),
+  s("reka-bentuk-dalaman-kediaman", "design", "other", "Reka Bentuk Dalaman Kediaman", "Residential Interior Design",
+    "Reka bentuk ruang tamu, dapur, bilik tidur dan bilik air yang selesa, praktikal dan ikut bajet.", "Comfortable, practical living rooms, kitchens, bedrooms and bathrooms designed to budget.",
+    ["Susun atur perabot & ruang", "Kabinet dapur, almari & perabot terbina", "Pelan siling, lampu & soket", "Pemilihan jubin, cat & kemasan"],
+    ["Furniture & space layout", "Kitchen cabinets, wardrobes & built-ins", "Ceiling, lighting & socket plans", "Tile, paint & finish selection"]),
+  s("reka-bentuk-dalaman-komersial", "design", "other", "Reka Bentuk Dalaman Komersial", "Commercial Interior Design",
+    "Reka bentuk kedai, kafe, klinik dan pejabat yang menarik pelanggan dan memudahkan operasi harian.", "Shops, cafés, clinics and offices designed to attract customers and make daily operations easier.",
+    ["Susun atur operasi & aliran pelanggan", "Shopfront, kaunter & papan tanda", "Konsep jenama dalam ruang", "Lukisan untuk kelulusan pemilik bangunan"],
+    ["Operational layout & customer flow", "Shopfronts, counters & signage", "Brand concept within the space", "Drawings for landlord approval"]),
+  s("perancangan-ruang-pejabat", "design", "other", "Perancangan Ruang Pejabat", "Office Space Planning",
+    "Susun atur pejabat yang memaksimumkan ruang, dengan partition, bilik mesyuarat dan laluan kabel yang dirancang awal.", "Office layouts that make the most of your space, with partitions, meeting rooms and cable routes planned early.",
+    ["Kajian keperluan pekerja & jabatan", "Pelan partition & perabot", "Pelan elektrik, rangkaian & lampu", "Pelaksanaan fit-out oleh pasukan kami"],
+    ["Staff & department needs study", "Partition & furniture plans", "Electrical, network & lighting plans", "Fit-out carried out by our own team"]),
 ];
 
 /** Landing pages for target customer groups. */
@@ -678,6 +710,18 @@ export const SOLUTIONS: { slug: string; title: L; lead: L; points: { ms: string[
     groups: ["manpower"],
     quote: "other",
     image: STOCK.manpowerTeam,
+  },
+  {
+    slug: "arkitek-reka-bentuk-dalaman",
+    title: { ms: "Arkitek & Reka Bentuk Dalaman", en: "Architecture & Interior Design" },
+    lead: { ms: "Dari pelan dan kelulusan PBT hingga visual 3D dan reka bentuk dalaman. Reka bentuk yang disediakan oleh kontraktor yang akan membinanya, jadi ia kekal dalam bajet.", en: "From plans and council approval to 3D visuals and interior design. Design prepared by the contractor who will build it, so it stays within budget." },
+    points: {
+      ms: ["Reka & bina di bawah satu bumbung", "Pelan dihantar melalui arkitek atau pelukis pelan berdaftar", "Visual 3D sebelum kerja bermula", "Reka bentuk disemak dengan harga sebenar bahan & kerja", "Kediaman dan komersial", "Lukisan kerja yang terus digunakan di tapak"],
+      en: ["Design & build under one roof", "Plans submitted through a registered architect or building draughtsman", "3D visuals before work starts", "Design checked against real material & labour prices", "Residential and commercial", "Working drawings used directly on site"],
+    },
+    groups: ["design"],
+    quote: "other",
+    image: STOCK.blueprint,
   },
 ];
 
