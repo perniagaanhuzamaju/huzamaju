@@ -5,6 +5,7 @@ import { COMPANY } from "@/lib/company";
 import { PROJECT_CATEGORIES, SERVICE_GROUPS } from "@/lib/catalog";
 import { ProjectCover } from "@/components/site/ProjectCover";
 import { ManpowerSection } from "@/components/site/Manpower";
+import { DesignSection } from "@/components/site/Design";
 import { pageMeta } from "@/lib/seo";
 import { getContent, getPortfolio, getServices, getTestimonials } from "@/lib/data/public";
 import { Section, Heading, Photo, ArrowLink } from "@/components/site/ui";
@@ -12,7 +13,7 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { HeroVisual } from "@/components/site/HeroVisual";
 import { STOCK } from "@/lib/stock";
 import {
-  IconArrow, IconBuilding, IconRoad, IconBroom, IconChip, IconShield, IconClock, IconDoc, IconUsers, IconTruck, IconSpark, IconCheck, IconPhone, IconMail, IconPin, IconWhatsApp,
+  IconArrow, IconBuilding, IconRoad, IconBroom, IconChip, IconShield, IconClock, IconDoc, IconUsers, IconCompass, IconTruck, IconSpark, IconCheck, IconPhone, IconMail, IconPin, IconWhatsApp,
 } from "@/components/site/icons";
 import { waLink } from "@/lib/company";
 
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   return { ...meta, title: { absolute: title } };
 }
 
-const groupIcon: Record<string, typeof IconBuilding> = { building: IconBuilding, civil: IconRoad, facilities: IconBroom, ict: IconChip, manpower: IconUsers };
+const groupIcon: Record<string, typeof IconBuilding> = { building: IconBuilding, design: IconCompass, civil: IconRoad, facilities: IconBroom, ict: IconChip, manpower: IconUsers };
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = (await params) as { lang: Lang };
@@ -192,6 +193,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </Section>
 
+      {/* 4a. Architecture & interior design */}
+      <DesignSection lang={lang} />
+
       {/* 4b. Manpower supply */}
       <ManpowerSection lang={lang} />
 
@@ -207,6 +211,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </ul>
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href={href(lang, "/solutions/pemilik-rumah")} className="btn border border-white/25 text-white hover:bg-white/10">{ms ? "Untuk pemilik rumah" : "For homeowners"}</Link>
+          <Link href={href(lang, "/solutions/arkitek-reka-bentuk-dalaman")} className="btn border border-white/25 text-white hover:bg-white/10">{ms ? "Arkitek & reka bentuk dalaman" : "Architecture & interior design"}</Link>
           <Link href={href(lang, "/solutions/korporat")} className="btn border border-white/25 text-white hover:bg-white/10">{ms ? "Untuk korporat" : "For corporates"}</Link>
           <Link href={href(lang, "/solutions/sivil-infrastruktur")} className="btn border border-white/25 text-white hover:bg-white/10">{ms ? "Sivil & infrastruktur" : "Civil & infrastructure"}</Link>
           <Link href={href(lang, "/solutions/bekalan-tenaga-kerja")} className="btn border border-white/25 text-white hover:bg-white/10">{ms ? "Bekalan tenaga kerja" : "Manpower supply"}</Link>

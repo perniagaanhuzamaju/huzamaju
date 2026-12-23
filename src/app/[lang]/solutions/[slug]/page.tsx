@@ -9,6 +9,7 @@ import { PageHero, Section } from "@/components/site/ui";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { IconCheck, IconSpark, IconWhatsApp } from "@/components/site/icons";
 import { ManpowerDetails } from "@/components/site/Manpower";
+import { DesignDetails, designWaText } from "@/components/site/Design";
 import { COMPANY, waLink } from "@/lib/company";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +33,7 @@ export default async function Solution({ params }: PageProps<"/[lang]/solutions/
   const ms = lang === "ms";
   const services = (await getServices()).filter((x) => s.groups.includes(x.groupKey));
   const manpower = s.groups.includes("manpower");
+  const design = s.groups.includes("design");
   return (
     <>
       <PageHero lang={lang} eyebrow={ms ? "Penyelesaian" : "Solutions"} title={s.title[lang]} lead={s.lead[lang]} image={s.image} actual={false} />
@@ -47,6 +49,8 @@ export default async function Solution({ params }: PageProps<"/[lang]/solutions/
             <div className="mt-8 flex flex-wrap gap-3">
               {manpower ? (
                 <a href={waLink(ms ? "Assalamualaikum, saya perlukan bekalan tenaga kerja." : "Hello, I need manpower supply.")} target="_blank" rel="noopener" className="btn-wa"><IconWhatsApp /> {COMPANY.phoneDisplay}</a>
+              ) : design ? (
+                <a href={waLink(designWaText(ms))} target="_blank" rel="noopener" className="btn-wa"><IconWhatsApp /> {COMPANY.phoneDisplay}</a>
               ) : (
                 <Link href={`${href(lang, "/quotation")}?category=${s.quote}`} className="btn-gold"><IconSpark /> {d.cta.instantEstimate}</Link>
               )}
@@ -60,11 +64,12 @@ export default async function Solution({ params }: PageProps<"/[lang]/solutions/
           </div>
           <div>
             <h2 className="mb-5 text-2xl font-extrabold">{d.cta.requestQuote}</h2>
-            <EnquiryForm lang={lang} kind={slug === "pemilik-rumah" ? "general" : "corporate"} services={services.map((x) => ({ slug: x.slug, title: ms ? x.titleMs : x.titleEn }))} />
+            <EnquiryForm lang={lang} kind={slug === "pemilik-rumah" || design ? "general" : "corporate"} services={services.map((x) => ({ slug: x.slug, title: ms ? x.titleMs : x.titleEn }))} />
           </div>
         </div>
       </Section>
       {manpower && <ManpowerDetails lang={lang} />}
+      {design && <DesignDetails lang={lang} />}
     </>
   );
 }

@@ -16,6 +16,9 @@ export const IconCheck = (p: SVGProps<SVGSVGElement>) => (
 export const IconBuilding = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...p}><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01M9 13h.01M15 13h.01" /></svg>
 );
+export const IconCompass = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}><path d="M12 3v2M12 5 6 21M12 5l6 16M8.2 15h7.6" /><circle cx="12" cy="5" r="1.6" /></svg>
+);
 export const IconRoad = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...p}><path d="M5 21 9 3M19 21 15 3M12 6v2M12 11v2M12 16v3" /></svg>
 );

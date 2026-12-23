@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/services">
     "/services",
     lang === "ms" ? "Perkhidmatan: Binaan, Sivil, Fasiliti & ICT" : "Services: Construction, Civil, Facilities & ICT",
     lang === "ms"
-      ? "Katalog lengkap perkhidmatan HUZA MAJU: bina rumah, renovation, jalan raya, saliran, kerja tanah, penyelenggaraan bangunan, pembersihan dan ICT di seluruh Malaysia."
-      : "Full HUZA MAJU service catalogue: house construction, renovation, roads, drainage, earthworks, building maintenance, cleaning and ICT across Malaysia.",
+      ? "Katalog lengkap perkhidmatan HUZA MAJU: bina rumah, renovation, arkitek & reka bentuk dalaman, jalan raya, saliran, kerja tanah, penyelenggaraan bangunan, pembersihan dan ICT di seluruh Malaysia."
+      : "Full HUZA MAJU service catalogue: house construction, renovation, architecture & interior design, roads, drainage, earthworks, building maintenance, cleaning and ICT across Malaysia.",
   );
 }
 
@@ -31,7 +31,7 @@ export default async function Services({ params }: PageProps<"/[lang]/services">
         lang={lang}
         eyebrow={d.nav.services}
         title={lang === "ms" ? "Satu rakan kontraktor untuk setiap peringkat projek." : "One contracting partner for every stage of your project."}
-        lead={lang === "ms" ? `${services.length} perkhidmatan dalam lima bidang. Pilih servis untuk melihat skop kerja dan minta sebut harga.` : `${services.length} services across five disciplines. Choose a service to see its scope and request a quotation.`}
+        lead={lang === "ms" ? `${services.length} perkhidmatan dalam enam bidang. Pilih servis untuk melihat skop kerja dan minta sebut harga.` : `${services.length} services across six disciplines. Choose a service to see its scope and request a quotation.`}
       />
       <nav className="sticky top-[76px] z-30 border-b border-line bg-white/95 backdrop-blur" aria-label="Bidang">
         <div className="wrap flex gap-2 overflow-x-auto py-3">
